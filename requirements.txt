@@ -9,3 +9,7 @@ opencv-python==5.1.0.95
 
 # Thư viện trích xuất đặc trưng Vocabulary (Phase 04)
 mediapipe==1.5.0
+
+# Thư viện trực quan hóa EDA (Phase 02 Alphabet)
+matplotlib==3.11.2
+seaborn==0.13.2

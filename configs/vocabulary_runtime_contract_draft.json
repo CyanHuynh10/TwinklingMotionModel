@@ -1,0 +1,238 @@
+{
+  "schema_version": "1.0.0-phase04-draft",
+  "status": "DRAFT_PHASE_04_READONLY_VERIFIED",
+  "target_app": "TwinklingMotion (FastAPI + MediaPipe Tasks)",
+  "aligned_pipeline_version": "0.1.0-provisional",
+  "label_mapping_contract": {
+    "config_path": "configs/vocabulary_label_mapping.json",
+    "num_classes": 15,
+    "encoding": "UTF-8",
+    "unicode_normalization": "NFC",
+    "classes_0_to_14": [
+      "tình_cảm",
+      "xe_máy",
+      "môn_toán",
+      "con_mực",
+      "muối",
+      "tự_tin",
+      "trà",
+      "thật_thà",
+      "tủ",
+      "tự_lập",
+      "áo_phông",
+      "con_gà",
+      "gọt_bút_chì",
+      "ô_tô",
+      "bát"
+    ],
+    "matches_twinkling_motion_practice_constants": true
+  },
+  "input_preprocessing_contract": {
+    "supported_containers": [
+      "mp4",
+      "webm"
+    ],
+    "color_space": "RGB uint8 contiguous",
+    "orientation": "Respect CAP_PROP_ORIENTATION_AUTO=1 / ORIENTATION_META; NO arbitrary horizontal flip (mirrored=False default).",
+    "aspect_ratio_policy": "Preserve aspect ratio strictly (letterbox_max_side=640 offline; native <=1920x1920 online; pixel-space shoulder normalization is resolution & aspect-ratio invariant).",
+    "timestamp_policy": "Monotonic decoded timestamp_ms with FPS fallback; strictly increasing int detector_ms for MediaPipe VIDEO mode."
+  },
+  "landmark_and_feature_contract": {
+    "point_order": [
+      "pose.left_shoulder",
+      "pose.right_shoulder",
+      "pose.left_elbow",
+      "pose.right_elbow",
+      "pose.left_wrist",
+      "pose.right_wrist",
+      "pose.left_hip",
+      "pose.right_hip",
+      "left_hand.wrist",
+      "left_hand.thumb_cmc",
+      "left_hand.thumb_mcp",
+      "left_hand.thumb_ip",
+      "left_hand.thumb_tip",
+      "left_hand.index_mcp",
+      "left_hand.index_pip",
+      "left_hand.index_dip",
+      "left_hand.index_tip",
+      "left_hand.middle_mcp",
+      "left_hand.middle_pip",
+      "left_hand.middle_dip",
+      "left_hand.middle_tip",
+      "left_hand.ring_mcp",
+      "left_hand.ring_pip",
+      "left_hand.ring_dip",
+      "left_hand.ring_tip",
+      "left_hand.pinky_mcp",
+      "left_hand.pinky_pip",
+      "left_hand.pinky_dip",
+      "left_hand.pinky_tip",
+      "right_hand.wrist",
+      "right_hand.thumb_cmc",
+      "right_hand.thumb_mcp",
+      "right_hand.thumb_ip",
+      "right_hand.thumb_tip",
+      "right_hand.index_mcp",
+      "right_hand.index_pip",
+      "right_hand.index_dip",
+      "right_hand.index_tip",
+      "right_hand.middle_mcp",
+      "right_hand.middle_pip",
+      "right_hand.middle_dip",
+      "right_hand.middle_tip",
+      "right_hand.ring_mcp",
+      "right_hand.ring_pip",
+      "right_hand.ring_dip",
+      "right_hand.ring_tip",
+      "right_hand.pinky_mcp",
+      "right_hand.pinky_pip",
+      "right_hand.pinky_dip",
+      "right_hand.pinky_tip"
+    ],
+    "point_count": 50,
+    "pose_indices_mediapipe": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      23,
+      24
+    ],
+    "face_landmarks_used": false,
+    "alphabet_assets_used": false,
+    "handedness_convention": "Direct MediaPipe HandLandmarker label ('left' -> left_hand, 'right' -> right_hand), verified 98.58% consistent with anatomical pose wrists on unmirrored VieSign-10K Train clips. Duplicate labels resolved by max category.score.",
+    "normalized_trajectory_shape": [
+      32,
+      50,
+      2
+    ],
+    "valid_mask_shape": [
+      32,
+      50
+    ],
+    "min_valid_hand_frames": 2,
+    "classical_ml_adapter_projection": {
+      "function": "src.features.vector_projection.project_recognition_artifact_to_vector",
+      "input": "TwinklingMotion RecognitionInput / artifact JSON (normalized.points + normalized.mask)",
+      "output_shape": [
+        291
+      ],
+      "output_dtype": "float32",
+      "stateless_deterministic": true
+    }
+  },
+  "dependencies_and_assets": {
+    "model_workspace_python": "3.14.5",
+    "model_workspace_packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "opencv-python": "5.1.0.95",
+      "mediapipe": "1.5.0"
+    },
+    "twinkling_motion_backend_packages": {
+      "fastapi": "0.168.1",
+      "uvicorn": "0.58.0",
+      "numpy": "2.5.5",
+      "opencv-contrib-python": "5.1.0.95",
+      "mediapipe": "1.4.0"
+    },
+    "mediapipe_assets": {
+      "hand_landmarker.task": {
+        "relative_path": "models/mediapipe/hand_landmarker.task",
+        "exists": true,
+        "size_bytes": 7819105,
+        "expected_size_bytes": 7819105,
+        "size_match": true,
+        "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "expected_sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "sha256_match": true,
+        "license": "Apache-2.0 (Google MediaPipe)",
+        "official_url": "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task"
+      },
+      "pose_landmarker_lite.task": {
+        "relative_path": "models/mediapipe/pose_landmarker_lite.task",
+        "exists": true,
+        "size_bytes": 5777746,
+        "expected_size_bytes": 5777746,
+        "size_match": true,
+        "sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+        "expected_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+        "sha256_match": true,
+        "license": "Apache-2.0 (Google MediaPipe)",
+        "official_url": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task"
+      }
+    }
+  },
+  "readonly_app_verification": {
+    "app_workspace_present": true,
+    "mode": "live_readonly_verification",
+    "checks": {
+      "pipeline_version_found": true,
+      "pose_indices_match": true,
+      "all_15_classes_found_in_practice_constants": true,
+      "recognition_expected_dims_2": true,
+      "app_requirements_has_mediapipe_1_4_0": true,
+      "app_requirements_has_numpy_2_5_5": true
+    },
+    "all_readonly_checks_passed": true,
+    "contract": {
+      "pipeline_version": "0.1.0-provisional",
+      "point_order_count": 50,
+      "pose_indices": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        23,
+        24
+      ],
+      "expected_coordinate_dims": 2,
+      "default_target_frames": 32,
+      "min_valid_hand_frames": 2,
+      "min_shoulder_scale_px": 2.0,
+      "min_pose_visibility": 0.5,
+      "min_handedness_score": 0.5,
+      "detector_confidence": 0.5,
+      "max_width_px": 1920,
+      "max_height_px": 1920,
+      "max_frames": 360,
+      "max_duration_seconds": 12.0,
+      "target_classes_count": 15,
+      "target_classes_match_exact_order": true,
+      "app_backend_mediapipe_pin": "1.4.0",
+      "app_backend_numpy_pin": "2.5.5",
+      "app_backend_opencv_pin": "5.1.0.95"
+    }
+  },
+  "documented_mismatches_and_alignment_notes": [
+    {
+      "id": "NOTE-01",
+      "severity": "low",
+      "topic": "MediaPipe minor version delta (1.5.0 vs 1.4.0)",
+      "detail": "TwinklingMotionModel dùng mediapipe==1.5.0 trong khi TwinklingMotion backend pin mediapipe==1.4.0 (cùng Python 3.14.5, NumPy 2.5.5, OpenCV 5.1.0.95 và cùng 2 tệp .task giống hệt SHA-256). Cần đối chiếu parity hoặc đồng bộ phiên bản ở Phase 07/10 trước khi bật Real Mode."
+    },
+    {
+      "id": "NOTE-02",
+      "severity": "medium",
+      "topic": "Resampling boundary rule for isolated valid hand frames",
+      "detail": "TwinklingMotion vision/preprocessing.py hiện chỉ nội suy khi cả 2 khung kề cùng hợp lệ (linear_both_strict), có thể làm rơi khung tay đơn lẻ trên clip tay thưa. Phase 04 dùng linear_both_or_nearest_half_step (chỉ bám khung gần nhất trong <= 0.5 bước khung, không nối qua khoảng mất). Adapter Real Mode ở Phase 10 có thể tiêu thụ trực tiếp [32, 50, 2] của app, hoặc đồng bộ quy tắc nội suy nửa bước khi chốt hợp đồng Phase 07/10."
+    },
+    {
+      "id": "NOTE-03",
+      "severity": "low",
+      "topic": "MP4 VP90 declared vs decoded frame count (-1 frame) & 4K resolution cap",
+      "detail": "TwinklingMotion vision/clip.py từ chối MP4 khi len(frames) < reported_count và giới hạn max_width/height=1920. Trong VieSign-10K có 2 clip MP4 VP90 chênh -1 frame và 3 clip 4K 3840x2160. Pipeline offline dùng đọc tuần tự Phase 03 và letterbox_max_side=640; webcam thực tế trên app thường 480p-1080p h264/WebM nên không bị ảnh hưởng nếu không upload trực tiếp clip 4K thô."
+    },
+    {
+      "id": "NOTE-04",
+      "severity": "info",
+      "topic": "Hip landmarks missingness (>80%) in upper-body clips",
+      "detail": "pose.left_hip và pose.right_hip chỉ xuất hiện ~19.2%-19.5% trên mẫu Train bán thân. Chuỗi chính tắc vẫn giữ đủ 50 điểm (khớp POINT_ORDER_50 của app), nhưng vector 291 chiều cho classical ML chủ động loại 2 điểm hông để tránh nhiễu thiếu dữ liệu."
+    }
+  ]
+}

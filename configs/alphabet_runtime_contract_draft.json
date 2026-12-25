@@ -1,0 +1,247 @@
+{
+  "schema_version": "1.0.0-phase04-alphabet",
+  "status": "DRAFT_PHASE_04_READONLY_VERIFIED",
+  "locked_feature_config_path": "configs/alphabet_feature_config.json",
+  "locked_feature_config_sha256": "99fd9e4b2e30d8baed842b73f6468be5178998e7850921cede3f792ec34bcb19",
+  "target_app": "TwinklingMotion (FastAPI + MediaPipe Tasks HandLandmarker)",
+  "aligned_app_pipeline_version": "alphabet-landmarks-v1-provisional",
+  "app_integration_claimed": false,
+  "label_mapping_contract": {
+    "config_path": "configs/alphabet_label_mapping.json",
+    "status": "locked_effective_approved",
+    "officially_locked": true,
+    "num_classes": 22,
+    "encoding": "UTF-8",
+    "unicode_normalization": "NFC",
+    "classes_0_to_21": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "Đ",
+      "E",
+      "G",
+      "H",
+      "I",
+      "K",
+      "L",
+      "M",
+      "N",
+      "O",
+      "Q",
+      "R",
+      "S",
+      "T",
+      "U",
+      "V",
+      "X",
+      "Y"
+    ],
+    "excluded_from_supported_scope": [
+      "P",
+      "Ă",
+      "Â",
+      "Ê",
+      "Ô",
+      "Ơ",
+      "Ư",
+      "tone_marks"
+    ],
+    "note": "Ứng dụng chỉ hiển thị và cho phép nhận diện đúng 22 chữ cái từ mapping chính thức khi bàn giao Phase 07/11; không quảng cáo đủ 23/29 chữ."
+  },
+  "webcam_single_frame_contract": {
+    "requires_full_video_or_future_frames": false,
+    "input_image_color_space": "RGB uint8 contiguous",
+    "input_flip_policy": "input_mirrored=False, backend_flips_input=False; gương xem trước (mirror display) chỉ áp dụng ở lớp UI hiển thị độc lập.",
+    "aspect_ratio_policy": "Giữ nguyên độ phân giải và tỷ lệ khung hình gốc (không stretch); quy đổi (x*W, y*H) đẳng hướng trước khi chuẩn hóa giúp bất biến 4:3 vs 16:9.",
+    "mediapipe_config": {
+      "asset": "models/mediapipe/hand_landmarker.task",
+      "asset_sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+      "running_mode": "IMAGE",
+      "num_hands": 2,
+      "min_hand_detection_confidence": 0.5,
+      "min_hand_presence_confidence": 0.5
+    },
+    "hand_selection_policy": "valid_geometry_then_largest_rms_scale_then_highest_handedness_score_then_index",
+    "multi_hand_ambiguity_ratio": 0.85,
+    "handedness_policy": "preserve_in_metadata_no_auto_mirror_flip_not_in_feature_vector",
+    "orientation_policy": "preserve_native_2d_orientation_no_auto_rotation",
+    "reusable_extractor_functions": {
+      "from_landmarks": "src.features.alphabet_runtime_contract.extract_alphabet_features_from_landmarks",
+      "from_rgb_frame": "src.features.alphabet_runtime_contract.extract_alphabet_features_from_rgb_frame"
+    },
+    "output_feature_shape": [
+      119
+    ],
+    "output_feature_dtype": "float32",
+    "invalid_or_no_hand_behavior": "valid=False, status in {'no_hand', 'invalid_geometry'} -> classifier abstains ('Chưa xác định'), không phân loại vector 0.",
+    "hand_landmark_names_21": [
+      "wrist",
+      "thumb_cmc",
+      "thumb_mcp",
+      "thumb_ip",
+      "thumb_tip",
+      "index_mcp",
+      "index_pip",
+      "index_dip",
+      "index_tip",
+      "middle_mcp",
+      "middle_pip",
+      "middle_dip",
+      "middle_tip",
+      "ring_mcp",
+      "ring_pip",
+      "ring_dip",
+      "ring_tip",
+      "pinky_mcp",
+      "pinky_pip",
+      "pinky_dip",
+      "pinky_tip"
+    ],
+    "hand_skeleton_edges_21": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        9,
+        13
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        14,
+        15
+      ],
+      [
+        15,
+        16
+      ],
+      [
+        13,
+        17
+      ],
+      [
+        0,
+        17
+      ],
+      [
+        17,
+        18
+      ],
+      [
+        18,
+        19
+      ],
+      [
+        19,
+        20
+      ]
+    ]
+  },
+  "dependencies_and_assets": {
+    "model_workspace_python": "3.14.5",
+    "model_workspace_packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "opencv-python": "5.1.0.95",
+      "mediapipe": "1.5.0"
+    },
+    "mediapipe_asset": {
+      "name": "hand_landmarker.task",
+      "relative_path": "models/mediapipe/hand_landmarker.task",
+      "exists": true,
+      "size_bytes": 7819105,
+      "expected_size_bytes": 7819105,
+      "size_match": true,
+      "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+      "expected_sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+      "sha256_match": true,
+      "verified": true,
+      "license": "Apache-2.0 (Google MediaPipe)",
+      "official_url": "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+      "upstream_model_id": "mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task"
+    }
+  },
+  "readonly_app_verification": {
+    "checked": true,
+    "readonly_only": true,
+    "app_alphabet_files_present": [
+      "__init__.py",
+      "adapter.py",
+      "config.py",
+      "constants.py",
+      "detector.py",
+      "errors.py",
+      "guides.py",
+      "service.py"
+    ],
+    "app_uses_running_mode_image": true,
+    "app_max_num_hands_2": true,
+    "app_min_detection_conf_0_5": true,
+    "app_min_presence_conf_0_5": true,
+    "app_backend_flips_input_false": true,
+    "app_default_input_mirrored_false": true,
+    "app_classifier_input_landmarks_only": true,
+    "app_hand_landmarker_asset_exists": true,
+    "app_hand_landmarker_asset_sha256_match": true,
+    "app_hand_landmarker_asset_sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+    "app_mediapipe_requirement_line": "mediapipe==1.4.0",
+    "known_phase07_handoff_alignment_items": [
+      "App hiện giữ hằng số tạm 23 chữ cái (Phase 08 trước Label Lock); khi tích hợp Phase 07/11 phải nạp đúng configs/alphabet_label_mapping.json 22 lớp chính thức (không hỗ trợ P).",
+      "App pin mediapipe==1.4.0 trong backend/requirements.txt, trong khi workspace ML dùng mediapipe==1.5.0 trên cùng tệp hand_landmarker.task (SHA-256 trùng 100%); cần xác minh parity thực tế khi bàn giao Phase 07/11.",
+      "Chưa chỉnh sửa ứng dụng và chưa tuyên bố đã tích hợp runtime ở Phase 04."
+    ]
+  },
+  "colab_preparation_note": {
+    "colab_executed_in_phase04": false,
+    "single_final_notebook_requirement": "Notebook Phase 04 này phục vụ chuẩn bị source cho một Notebook tổng hợp duy nhất TwinklingMotion_Training.ipynb ở Phase 05–08 (kèm giải tay trên tập con dữ liệu Train thật ở Phase sau).",
+    "dataset_privacy_rule": "Không upload raw MP4/NPY/overlay/landmarks lên Git hoặc Colab công khai khi chưa có quyền chia sẻ phù hợp; tham số hóa đường dẫn root dữ liệu và tải hand_landmarker.task chính thức theo URL + kiểm tra SHA-256."
+  }
+}

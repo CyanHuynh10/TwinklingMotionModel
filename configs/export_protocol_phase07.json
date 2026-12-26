@@ -1,0 +1,265 @@
+{
+  "schema_version": "1.0.0-phase07",
+  "phase": "Phase 07: Model Export & Integration Handoff",
+  "status": "APPROVED_PHASE07_EXPORT_PROTOCOL",
+  "approval_record": {
+    "approved_by": "Cyan",
+    "approved_date_ict": "2026-12-26",
+    "info_version": "1.26",
+    "info_blob_sha": "b6b12b5ba0c5d73579ced14b9cbfb11410d4e10c",
+    "project_status_min_revision": 67,
+    "phase06b_report_blob_sha": "e043c0fcf631f24963155560450dcb4b5d97535e",
+    "phase06_git_report_blob_sha": "913383ee0f157ade5c80d2b4608e8bd0572ffb8c",
+    "source_main_baseline_commit": "19cd0ee50d88b8e2555a0905c910695dcfcdf02f"
+  },
+  "export_policy": {
+    "primary_local_export_dir": "models/phase07",
+    "fallback_local_export_dir": "artifacts/export/phase07",
+    "require_gitignored_export_dir": true,
+    "forbid_overwrite_existing_package": true,
+    "forbid_refit_tune_calibrate_reselect": true,
+    "forbid_test_classifier_inference": true,
+    "forbid_public_model_or_data_publish": true,
+    "abstain_label_id": -1,
+    "unknown_display_label": "Chưa xác định",
+    "confidence_threshold_override": null,
+    "probabilities_calibrated": false,
+    "skops_allowed_types": [
+      "sklearn.metrics._dist_metrics.EuclideanDistance64",
+      "sklearn.metrics._dist_metrics.EuclideanDistance32",
+      "sklearn.metrics._dist_metrics.ManhattanDistance64",
+      "sklearn.metrics._dist_metrics.ManhattanDistance32",
+      "sklearn.metrics._dist_metrics.MinkowskiDistance64",
+      "sklearn.metrics._dist_metrics.MinkowskiDistance32",
+      "sklearn.neighbors._kd_tree.KDTree",
+      "sklearn.neighbors._kd_tree.KDTree64",
+      "sklearn.neighbors._kd_tree.KDTree32",
+      "sklearn.neighbors._ball_tree.BallTree",
+      "sklearn.neighbors._ball_tree.BallTree64",
+      "sklearn.neighbors._ball_tree.BallTree32",
+      "sklearn.tree._tree.Tree"
+    ],
+    "experimental_disclaimer": "Mô hình xuất ở mức thử nghiệm đồ án học máy; chưa đạt chuẩn sản xuất (production), xác suất predict_proba chưa hiệu chỉnh (uncalibrated), không chứng nhận độ chính xác VSL chuyên gia và không thay thế điểm tương đồng DTW ở luồng luyện tập từ vựng.",
+    "threshold_policy_note": "Gói xuất dùng đúng top-1 argmax của estimator gốc (không đặt ngưỡng confidence mới và không dùng Test để chọn ngưỡng). Nếu ứng dụng ở Phase 11 cần ngưỡng từ chối theo confidence, cần đề xuất và được Cyan phê duyệt riêng với cảnh báo xác suất chưa hiệu chỉnh."
+  },
+  "provenance_anchors": {
+    "phase05_protocol": {
+      "relpath": "configs/training_protocol_phase05.json",
+      "sha256": "d41b6b6152d5782b24ddb1878adb9a6987d5f5cf6fd677c45a14c9447845fcf5"
+    },
+    "phase06_protocol": {
+      "relpath": "configs/evaluation_protocol_phase06.json",
+      "sha256": "e980cbbfa67afce6889856ee2acd177af762127244036f0f6ab2e04deb677c78"
+    },
+    "phase06_lock_manifest": {
+      "relpath": "artifacts/training/phase06/lock/phase06b_pre_test_lock_manifest.json",
+      "sha256": "33cd0dccb22ebcaa69b25dad8e60a10614e7c035567c91ecf3894b94c3dcc795"
+    },
+    "phase06_combined_test_summary": {
+      "relpath": "artifacts/training/phase06/evaluation/phase06b_independent_test_summary.json",
+      "sha256": "d247d7b2d57d6aa2058aed88064c8c7e19e029ca96da1a3cfa54fb0668d84103"
+    },
+    "expected_originals_count": 69
+  },
+  "required_deliverables": [
+    "1_trained_model",
+    "2_label_mapping",
+    "3_preprocessing",
+    "4_input_specification",
+    "5_output_specification",
+    "6_reference_samples",
+    "7_dependencies"
+  ],
+  "streams": {
+    "vocabulary": {
+      "stream_name": "vocabulary",
+      "package_subdir": "vocabulary",
+      "package_version": "0.7.0-phase07-local",
+      "task": "vocabulary_isolated_sign_classification",
+      "candidate_id": "vocabulary_softmax_tuned",
+      "algorithm": "softmax",
+      "stage": "tuned",
+      "skops_relpath": "artifacts/training/phase05/vocabulary/candidates/vocabulary_softmax_tuned.skops",
+      "skops_sha256": "0f91eccbe1484d392c3de8b78eeb0c6b389e571fd2dc174fb4a6b0f932e8a833",
+      "skops_size_bytes": 48300,
+      "expected_untrusted_types": [],
+      "expected_estimator_class": "Pipeline",
+      "expected_pipeline_steps": [
+        "scaler",
+        "clf"
+      ],
+      "expected_clf_class": "LogisticRegression",
+      "uses_standard_scaler": true,
+      "expected_scaler_n_samples_seen": 218,
+      "expected_params": {
+        "alpha": 0.01,
+        "class_weight": "balanced",
+        "l1_ratio": 0.0,
+        "max_iter": 1000,
+        "random_state": 42,
+        "solver": "newton-cg"
+      },
+      "num_classes": 15,
+      "feature_dim": 291,
+      "feature_config_relpath": "configs/vocabulary_feature_config.json",
+      "feature_config_file_sha256": "cc53588364665bd2f0451f4810200122684c464078bb2e00136be13600515da0",
+      "feature_config_logical_sha256": "c2bd579686286e30a838b158a0e2989b22f1f9328ada631fea3419752f1339c8",
+      "label_mapping_relpath": "configs/vocabulary_label_mapping.json",
+      "label_mapping_file_sha256": "8020d05b930128b04db6eef741873f89edf3df474333c07cc1295c8b3c7fdf60",
+      "splits": {
+        "train_csv_relpath": "data/splits/vocabulary/effective/effective_train.csv",
+        "val_csv_relpath": "data/splits/vocabulary/effective/effective_val.csv",
+        "train_npz_relpath": "data/processed/vocabulary/features/train_features.npz",
+        "train_npz_sha256": "f7f884289ca07ca4d3f842e54c7ef237637a750f4e7bfd8d0a3f0257647d4a43",
+        "val_npz_relpath": "data/processed/vocabulary/features/val_features.npz",
+        "val_npz_sha256": "14a35325f7bc5dc8aab81de8bdca4017ef85a8dc23648ab35321151fd66fe7d8",
+        "test_npz_relpath": "data/processed/vocabulary/features/test_features.npz",
+        "test_npz_sha256": "c06ad55bc28b5ece5813da17b4d910d7e867391b2334a824174aa56bbd1ad402",
+        "test_npz_size_bytes": 428862
+      },
+      "mediapipe_assets": {
+        "hand_landmarker.task": {
+          "relative_path": "models/mediapipe/hand_landmarker.task",
+          "app_relative_path": "storage/models/hand_landmarker.task",
+          "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+          "size_bytes": 7819105,
+          "license": "Apache-2.0 (Google MediaPipe)",
+          "official_url": "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task"
+        },
+        "pose_landmarker_lite.task": {
+          "relative_path": "models/mediapipe/pose_landmarker_lite.task",
+          "app_relative_path": "storage/models/pose_landmarker_lite.task",
+          "sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+          "size_bytes": 5777746,
+          "license": "Apache-2.0 (Google MediaPipe)",
+          "official_url": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task"
+        }
+      },
+      "reused_source_modules": [
+        "src/preprocessing/video_pipeline.py",
+        "src/features/runtime_contract.py",
+        "src/features/vector_projection.py",
+        "src/features/vocabulary_extractor.py",
+        "src/models/phase07_runtime.py"
+      ],
+      "reference_rights": {
+        "source_dataset": "VieSign-10K / VieSign-SI447 (Zenodo DOI 10.5281/zenodo.23610105)",
+        "metadata_license": "CC BY 4.0 (Zenodo metadata; README_447 notes third-party source video rights)",
+        "local_materialization_scope": "internal_local_project_only_skeleton_landmarks_json",
+        "raw_video_redistributed": false,
+        "public_upload_allowed": false,
+        "selection_policy": "deterministic_train_only_quality_max_valid_hand_frames_then_hand_points_then_pose_points_no_classifier_no_test",
+        "disclaimer": "Mẫu tham chiếu JSON chỉ trích xuất tọa độ chuẩn hóa & skeleton từ Train thật nội bộ phục vụ DTW/overlay cục bộ; không phân phối video gốc, không đăng tải công khai và không chứng nhận chuẩn VSL ngoài dataset."
+      },
+      "frozen_test_metrics_disclosure": {
+        "source_summary_relpath": "artifacts/training/phase06/evaluation/phase06b_independent_test_summary.json",
+        "source_summary_sha256": "d247d7b2d57d6aa2058aed88064c8c7e19e029ca96da1a3cfa54fb0668d84103",
+        "clips_total": 44,
+        "clips_valid": 44,
+        "clips_abstain": 0,
+        "unseen_test_signers": 5,
+        "correct_predictions": 17,
+        "e2e_accuracy": 0.386364,
+        "e2e_macro_f1": 0.36101,
+        "zero_f1_classes_count": 7,
+        "mean_wrong_max_raw_probability": 0.8872,
+        "reliability_warning": "Độ chính xác Test 17/44 (38.64%), Macro F1 36.10%, 7/15 lớp có F1=0 và có hiện tượng overconfidence khi dự đoán sai (mean max prob 0.8872). Không đủ độ tin cậy để chấm điểm luyện tập thực tế; tách biệt hoàn toàn với điểm tương đồng DTW của app và không tự động ghi đè từ mục tiêu của người học."
+      }
+    },
+    "alphabet": {
+      "stream_name": "alphabet",
+      "package_subdir": "alphabet",
+      "package_version": "0.7.0-phase07-local",
+      "task": "alphabet_static_letter_classification",
+      "candidate_id": "alphabet_random_forest_tuned",
+      "algorithm": "random_forest",
+      "stage": "tuned",
+      "skops_relpath": "artifacts/training/phase05/alphabet/candidates/alphabet_random_forest_tuned.skops",
+      "skops_sha256": "f50c815fb0723ad9acef0b1dd44880b1fa1ba2da351447e53424401c9ec898c6",
+      "skops_size_bytes": 13007504,
+      "expected_untrusted_types": [
+        "sklearn.tree._tree.Tree"
+      ],
+      "expected_estimator_class": "RandomForestClassifier",
+      "expected_pipeline_steps": null,
+      "expected_clf_class": "RandomForestClassifier",
+      "uses_standard_scaler": false,
+      "expected_scaler_n_samples_seen": null,
+      "expected_params": {
+        "bootstrap": true,
+        "class_weight": "balanced",
+        "criterion": "entropy",
+        "max_depth": 10,
+        "max_features": "sqrt",
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 300,
+        "random_state": 42
+      },
+      "num_classes": 22,
+      "feature_dim": 119,
+      "frames_per_clip_k": 7,
+      "feature_config_relpath": "configs/alphabet_feature_config.json",
+      "feature_config_file_sha256": "6f77f6445d20b548ab2b95ec4b7e2aee858cd019d485de36760ec282e0d3c808",
+      "feature_config_logical_sha256": "99fd9e4b2e30d8baed842b73f6468be5178998e7850921cede3f792ec34bcb19",
+      "label_mapping_relpath": "configs/alphabet_label_mapping.json",
+      "label_mapping_file_sha256": "6f7bafd2ae2da5c39b7912e8f5d7f494ba49a49c6d6a29a8eca77b53d3385d37",
+      "splits": {
+        "train_csv_relpath": "data/splits/alphabet/effective_train.csv",
+        "val_csv_relpath": "data/splits/alphabet/effective_val.csv",
+        "train_npz_relpath": "data/processed/alphabet/features/train_features.npz",
+        "train_npz_sha256": "56e3d06e9f6c341c82be7c17c879c6a2f918312921ff81a2578e7400736e0018",
+        "val_npz_relpath": "data/processed/alphabet/features/val_features.npz",
+        "val_npz_sha256": "2444a07648f772db8f2e6ac02d4e1ac983b6b741f2ca8130fca2583d1a5c02e3",
+        "test_npz_relpath": "data/processed/alphabet/features/test_features.npz",
+        "test_npz_sha256": "172502ae02b89f516647f6705ef409ca1b7eb1ed6156adbdc6c5e051c7e0acf7",
+        "test_npz_size_bytes": 799520
+      },
+      "mediapipe_assets": {
+        "hand_landmarker.task": {
+          "relative_path": "models/mediapipe/hand_landmarker.task",
+          "app_relative_path": "storage/models/hand_landmarker.task",
+          "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+          "size_bytes": 7819105,
+          "license": "Apache-2.0 (Google MediaPipe)",
+          "official_url": "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task"
+        }
+      },
+      "reused_source_modules": [
+        "src/preprocessing/alphabet_video_pipeline.py",
+        "src/features/alphabet_runtime_contract.py",
+        "src/features/alphabet_extractor.py",
+        "src/models/phase07_runtime.py"
+      ],
+      "reference_rights": {
+        "source_dataset": "hauuto/vietnamese-sign-language-alphabet (https://www.kaggle.com/datasets/hauuto/vietnamese-sign-language-alphabet)",
+        "metadata_license": "Kaggle License: Unknown; Cyan xác nhận quyền sử dụng nội bộ đồ án ngày 2026-12-24 (không kèm văn bản điều khoản phân phối lại)",
+        "local_materialization_scope": "internal_local_project_only_skeleton_guides_json",
+        "raw_video_redistributed": false,
+        "public_upload_allowed": false,
+        "selection_policy": "deterministic_train_only_quality_in_bounds_single_hand_full_k_max_handedness_score_then_scale_px_no_classifier_no_test",
+        "disclaimer": "Mẫu Skeleton hướng dẫn 21 điểm chỉ trích từ khung hình Train thật cho mục đích sử dụng nội bộ local của đồ án theo xác nhận của Cyan; không phải giấy phép phân phối lại/đăng tải công khai hay Colab và không chứng nhận đúng ký hiệu VSL ngoài dataset."
+      },
+      "frozen_test_metrics_disclosure": {
+        "source_summary_relpath": "artifacts/training/phase06/evaluation/phase06b_independent_test_summary.json",
+        "source_summary_sha256": "d247d7b2d57d6aa2058aed88064c8c7e19e029ca96da1a3cfa54fb0668d84103",
+        "clips_total": 90,
+        "clips_valid": 90,
+        "clips_abstain": 0,
+        "unseen_test_signers": 1,
+        "clip_correct_predictions": 77,
+        "clip_e2e_accuracy": 0.855556,
+        "clip_e2e_macro_f1": 0.852142,
+        "single_frame_total": 630,
+        "single_frame_correct_predictions": 528,
+        "single_frame_accuracy": 0.838095,
+        "single_frame_macro_f1": 0.833826,
+        "class_dd_correct": 0,
+        "class_dd_total": 6,
+        "class_d_correct": 2,
+        "class_d_total": 4,
+        "reliability_warning": "Độ chính xác Test clip 77/90 (85.56%, Macro F1 85.21%) và single-frame 528/630 (83.81%), chỉ đánh giá trên 1 signer Test duy nhất, lớp Đ đạt 0/6 và chưa kiểm chứng live webcam parity. Chỉ hỗ trợ đúng 22 chữ cái (không có P và các chữ ghép/dấu thanh)."
+      }
+    }
+  }
+}

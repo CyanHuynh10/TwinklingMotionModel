@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.0.0-phase06b",
+  "phase": "Phase 06: Model Evaluation & Selection - Gate 06B (Independent Test & Notebook Completion)",
+  "status": "APPROVED_CANDIDATES_LOCKED_BEFORE_TEST",
+  "approval_record": {
+    "approved_by": "Cyan",
+    "approved_date_ict": "2026-12-26",
+    "info_version": "1.25",
+    "info_blob_sha": "f5a4bfc6d0a2de439ca88a4b9a8e2f4523f7cf7e",
+    "project_status_min_revision": 63,
+    "gate06a_report_blob_sha": "32b9964beab17d8c45655908000d7363aecfd0e8",
+    "gate06a_prompt_blob_sha": "81fc867682c3ea654615d7fa71319cb4c41ed179",
+    "source_main_baseline_commit": "92faacf5b0e1361edd65f285070d3d08953950c3"
+  },
+  "phase05_protocol": {
+    "relpath": "configs/training_protocol_phase05.json",
+    "sha256": "d41b6b6152d5782b24ddb1878adb9a6987d5f5cf6fd677c45a14c9447845fcf5"
+  },
+  "phase06a_artifacts": {
+    "selection_proposal": {
+      "relpath": "artifacts/training/phase06/selection/phase06a_selection_proposal.json",
+      "sha256": "1ec501e049a5b61dbd8aaf7f6f7de8902c31288d340b4cb211360c39910d9062"
+    },
+    "comparison_csv": {
+      "relpath": "artifacts/training/phase06/selection/phase06a_candidate_comparison_all12.csv",
+      "sha256": "852080a70f4a4cfa9588727d8b1da85590eecbdbecdb79f1565773d179f63b02"
+    },
+    "detailed_json": {
+      "relpath": "artifacts/training/phase06/selection/phase06a_candidate_comparison_detailed.json",
+      "sha256": "5a8ecf2cf990103235a6efd095c00239e966eb6a4ea29906d4a35173f57f4322"
+    }
+  },
+  "evaluation_policy": {
+    "evaluate_once_only": true,
+    "forbid_refit_tune_calibrate_reselect_on_test": true,
+    "forbid_other_candidates_on_test": true,
+    "abstain_label_id": -1,
+    "confidence_threshold_override": null,
+    "uncalibrated_probability_disclaimer": "Xác suất predict_proba chưa được hiệu chỉnh (uncalibrated); không coi là độ tin cậy đã calibration.",
+    "timing_disclaimer": "Thời gian suy luận đo trên CPU chỉ cho classifier trên vector đặc trưng có sẵn, không bao gồm MediaPipe/OpenCV/FastAPI và không đại diện FPS webcam thực tế.",
+    "notebook_default_phase05_mode": "verified_cache_reuse_no_canonical_refit",
+    "notebook_default_test_mode": "verify_and_replay_saved_canonical_outputs",
+    "production_exported": false,
+    "colab_verified": false
+  },
+  "output_paths": {
+    "lock_manifest": "artifacts/training/phase06/lock/phase06b_pre_test_lock_manifest.json",
+    "lock_order_log": "artifacts/training/phase06/lock/phase06b_lock_order_log.jsonl",
+    "vocab_test_predictions_csv": "artifacts/training/phase06/evaluation/test_predictions_vocabulary_softmax_tuned.csv",
+    "alpha_test_clip_predictions_csv": "artifacts/training/phase06/evaluation/test_predictions_alphabet_random_forest_tuned_clips.csv",
+    "alpha_test_frame_predictions_csv": "artifacts/training/phase06/evaluation/test_predictions_alphabet_random_forest_tuned_frames.csv",
+    "vocab_test_evaluation_json": "artifacts/training/phase06/evaluation/phase06b_vocabulary_test_evaluation.json",
+    "alpha_test_evaluation_json": "artifacts/training/phase06/evaluation/phase06b_alphabet_test_evaluation.json",
+    "combined_test_summary_json": "artifacts/training/phase06/evaluation/phase06b_independent_test_summary.json",
+    "test_vs_val_cv_csv": "artifacts/training/phase06/evaluation/phase06b_test_vs_val_cv_comparison.csv",
+    "manual_execution_json": "artifacts/training/phase06/manual/phase06b_manual_execution_verified.json",
+    "verification_report_json": "artifacts/training/phase06/verification/phase06b_verification_report.json"
+  },
+  "approved_candidates": {
+    "vocabulary": {
+      "candidate_id": "vocabulary_softmax_tuned",
+      "algorithm": "softmax",
+      "stage": "tuned",
+      "skops_relpath": "artifacts/training/phase05/vocabulary/candidates/vocabulary_softmax_tuned.skops",
+      "skops_sha256": "0f91eccbe1484d392c3de8b78eeb0c6b389e571fd2dc174fb4a6b0f932e8a833",
+      "skops_size_bytes": 48300,
+      "expected_estimator_class": "Pipeline",
+      "expected_pipeline_steps": ["scaler", "clf"],
+      "expected_clf_class": "LogisticRegression",
+      "expected_scaler_n_samples_seen": 218,
+      "expected_params": {
+        "alpha": 0.01,
+        "class_weight": "balanced",
+        "l1_ratio": 0.0,
+        "max_iter": 1000,
+        "random_state": 42,
+        "solver": "newton-cg"
+      },
+      "num_classes": 15,
+      "feature_dim": 291,
+      "feature_config_relpath": "configs/vocabulary_feature_config.json",
+      "feature_config_file_sha256": "cc53588364665bd2f0451f4810200122684c464078bb2e00136be13600515da0",
+      "feature_config_logical_sha256": "c2bd579686286e30a838b158a0e2989b22f1f9328ada631fea3419752f1339c8",
+      "label_mapping_relpath": "configs/vocabulary_label_mapping.json",
+      "label_mapping_file_sha256": "8020d05b930128b04db6eef741873f89edf3df474333c07cc1295c8b3c7fdf60",
+      "splits": {
+        "train_csv_relpath": "data/splits/vocabulary/effective/effective_train.csv",
+        "val_csv_relpath": "data/splits/vocabulary/effective/effective_val.csv",
+        "test_csv_relpath": "data/splits/vocabulary/effective/effective_test.csv",
+        "train_npz_relpath": "data/processed/vocabulary/features/train_features.npz",
+        "train_npz_sha256": "f7f884289ca07ca4d3f842e54c7ef237637a750f4e7bfd8d0a3f0257647d4a43",
+        "val_npz_relpath": "data/processed/vocabulary/features/val_features.npz",
+        "val_npz_sha256": "14a35325f7bc5dc8aab81de8bdca4017ef85a8dc23648ab35321151fd66fe7d8",
+        "test_npz_relpath": "data/processed/vocabulary/features/test_features.npz",
+        "test_npz_sha256": "c06ad55bc28b5ece5813da17b4d910d7e867391b2334a824174aa56bbd1ad402",
+        "test_npz_size_bytes": 428862
+      },
+      "expected_test_counts": {
+        "clips_total": 44,
+        "clips_valid": 44,
+        "clips_abstain": 0
+      },
+      "prediction_policy": "clip_vector_291d_predict_proba_argmax_abstain_neg1_no_confidence_threshold"
+    },
+    "alphabet": {
+      "candidate_id": "alphabet_random_forest_tuned",
+      "algorithm": "random_forest",
+      "stage": "tuned",
+      "skops_relpath": "artifacts/training/phase05/alphabet/candidates/alphabet_random_forest_tuned.skops",
+      "skops_sha256": "f50c815fb0723ad9acef0b1dd44880b1fa1ba2da351447e53424401c9ec898c6",
+      "skops_size_bytes": 13007504,
+      "expected_estimator_class": "RandomForestClassifier",
+      "expected_pipeline_steps": null,
+      "expected_clf_class": "RandomForestClassifier",
+      "expected_scaler_n_samples_seen": null,
+      "expected_params": {
+        "bootstrap": true,
+        "class_weight": "balanced",
+        "criterion": "entropy",
+        "max_depth": 10,
+        "max_features": "sqrt",
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 300,
+        "random_state": 42
+      },
+      "num_classes": 22,
+      "feature_dim": 119,
+      "frames_per_clip_k": 7,
+      "feature_config_relpath": "configs/alphabet_feature_config.json",
+      "feature_config_file_sha256": "6f77f6445d20b548ab2b95ec4b7e2aee858cd019d485de36760ec282e0d3c808",
+      "feature_config_logical_sha256": "99fd9e4b2e30d8baed842b73f6468be5178998e7850921cede3f792ec34bcb19",
+      "label_mapping_relpath": "configs/alphabet_label_mapping.json",
+      "label_mapping_file_sha256": "6f7bafd2ae2da5c39b7912e8f5d7f494ba49a49c6d6a29a8eca77b53d3385d37",
+      "splits": {
+        "train_csv_relpath": "data/splits/alphabet/effective_train.csv",
+        "val_csv_relpath": "data/splits/alphabet/effective_val.csv",
+        "test_csv_relpath": "data/splits/alphabet/effective_test.csv",
+        "train_npz_relpath": "data/processed/alphabet/features/train_features.npz",
+        "train_npz_sha256": "56e3d06e9f6c341c82be7c17c879c6a2f918312921ff81a2578e7400736e0018",
+        "val_npz_relpath": "data/processed/alphabet/features/val_features.npz",
+        "val_npz_sha256": "2444a07648f772db8f2e6ac02d4e1ac983b6b741f2ca8130fca2583d1a5c02e3",
+        "test_npz_relpath": "data/processed/alphabet/features/test_features.npz",
+        "test_npz_sha256": "172502ae02b89f516647f6705ef409ca1b7eb1ed6156adbdc6c5e051c7e0acf7",
+        "test_npz_size_bytes": 799520
+      },
+      "expected_test_counts": {
+        "clips_total": 90,
+        "clips_valid": 90,
+        "clips_abstain": 0,
+        "valid_frames": 630
+      },
+      "prediction_policy": "valid_frames_119d_mean_probability_clip_argmax_abstain_neg1_plus_1frame_reference_no_confidence_threshold"
+    }
+  }
+}

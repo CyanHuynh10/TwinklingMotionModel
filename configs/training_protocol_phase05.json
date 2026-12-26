@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0.0-phase05",
+  "phase": "Phase 05: Model Training & Tuning - Vocabulary and Alphabet",
+  "status": "DECLARED_BEFORE_FIT",
+  "random_seed": 42,
+  "sklearn_api_notes": {
+    "target_sklearn_version": "1.10.0",
+    "logistic_regression_regularization_param": "alpha (exact inverse of deprecated C: alpha = 1 / C)",
+    "logistic_regression_penalty_param": "l1_ratio=0.0 (L2 penalty; penalty parameter removed)",
+    "logistic_regression_multiclass_loss": "true multinomial cross-entropy via lbfgs/newton-cg (multi_class parameter removed; liblinear excluded)",
+    "candidate_serialization_format": "skops (.skops with explicit sklearn allowlist, no untrusted pickle)"
+  },
+  "primary_metric": "e2e_macro_f1",
+  "tie_break_order": [
+    "higher_cv_mean_e2e_macro_f1 (rounded 1e-9)",
+    "higher_oof_e2e_macro_f1 (rounded 1e-9)",
+    "higher_cv_mean_e2e_accuracy (rounded 1e-9)",
+    "lower_cv_std_e2e_macro_f1 (rounded 1e-9)",
+    "simpler_or_more_regularized_config",
+    "lower_config_index"
+  ],
+  "abstain_label_id": -1,
+  "test_split_policy": "STRICTLY_LOCKED_FOR_PHASE_06_NO_FIT_TUNE_PREDICT",
+  "streams": {
+    "vocabulary": {
+      "task": "vocabulary_isolated_sign_classification",
+      "num_classes": 15,
+      "feature_dim": 291,
+      "expected_feature_config_sha256": "c2bd579686286e30a838b158a0e2989b22f1f9328ada631fea3419752f1339c8",
+      "expected_effective_counts": {
+        "train": 218,
+        "val": 39,
+        "test": 44
+      },
+      "expected_valid_counts": {
+        "train": 218,
+        "val": 38,
+        "test": 44
+      },
+      "cv_scheme": "3-fold signer-disjoint Group CV (seed 42, frozen from Phase 04)",
+      "unit_of_prediction": "1 clip = 1 deterministic 291d kinematic vector",
+      "sample_weight_policy": "uniform_clip_weight_1.0",
+      "baselines": {
+        "softmax": {
+          "alpha": 1.0,
+          "l1_ratio": 0.0,
+          "solver": "lbfgs",
+          "class_weight": null,
+          "max_iter": 1000,
+          "random_state": 42
+        },
+        "knn": {
+          "n_neighbors": 5,
+          "metric": "euclidean",
+          "weights": "uniform"
+        },
+        "random_forest": {
+          "n_estimators": 100,
+          "criterion": "gini",
+          "max_features": "sqrt",
+          "max_depth": null,
+          "min_samples_split": 2,
+          "min_samples_leaf": 1,
+          "class_weight": null,
+          "bootstrap": true,
+          "random_state": 42
+        }
+      },
+      "tuning_grids": {
+        "softmax": {
+          "alpha": [0.01, 0.1, 0.5, 1.0, 2.0, 5.0, 10.0, 50.0, 100.0],
+          "solver": ["lbfgs", "newton-cg"],
+          "class_weight": [null, "balanced"],
+          "fixed": {
+            "l1_ratio": 0.0,
+            "max_iter": 1000,
+            "random_state": 42
+          },
+          "budget_configs": 36
+        },
+        "knn": {
+          "n_neighbors": [1, 3, 5, 7, 9, 11, 15, 21],
+          "metric": ["euclidean", "manhattan"],
+          "weights": ["uniform", "distance"],
+          "fixed": {},
+          "budget_configs": 32
+        },
+        "random_forest": {
+          "n_estimators": [100, 300],
+          "criterion": ["gini", "entropy"],
+          "max_features": ["sqrt", "log2"],
+          "max_depth": [null, 10, 20],
+          "min_samples_leaf": [1, 2],
+          "class_weight": [null, "balanced"],
+          "fixed": {
+            "min_samples_split": 2,
+            "bootstrap": true,
+            "random_state": 42
+          },
+          "budget_configs": 96
+        }
+      }
+    },
+    "alphabet": {
+      "task": "alphabet_static_letter_classification",
+      "num_classes": 22,
+      "feature_dim": 119,
+      "frames_per_clip_k": 7,
+      "expected_feature_config_sha256": "99fd9e4b2e30d8baed842b73f6468be5178998e7850921cede3f792ec34bcb19",
+      "expected_effective_counts": {
+        "train": 179,
+        "val": 90,
+        "test": 90
+      },
+      "expected_valid_counts": {
+        "train": 176,
+        "val": 90,
+        "test": 90
+      },
+      "expected_valid_frames": {
+        "train": 1221,
+        "val": 629,
+        "test": 630
+      },
+      "cv_scheme": "2-fold Leave-One-Group-Out (LOGO: fold0=khoi, fold1=tai, frozen from Phase 03/04)",
+      "unit_of_prediction": "1 valid frame -> 119d probability vector; offline clip prediction = mean probability over valid frames in clip (0 valid frames -> abstain=-1)",
+      "sample_weight_policy": {
+        "softmax": "exact Phase 04 flat_sample_weights (sum=1.0 per valid clip)",
+        "random_forest": "exact Phase 04 flat_sample_weights (sum=1.0 per valid clip)",
+        "knn_primary": "all_valid_frames without sample_weight (sklearn KNeighborsClassifier.fit does not accept sample_weight; zero silent drop of partial clips, zero synthetic replication; slight 1..7 weight imbalance on 2 partial Train clips explicitly reported)",
+        "knn_train_only_sensitivity": "medoid_slot0_1frame_per_clip (equal 1:1 clip weight using deterministic slot-0 medoid frame per valid clip, compared strictly on 2-fold LOGO CV)"
+      },
+      "baselines": {
+        "softmax": {
+          "alpha": 1.0,
+          "l1_ratio": 0.0,
+          "solver": "lbfgs",
+          "class_weight": null,
+          "max_iter": 1000,
+          "random_state": 42
+        },
+        "knn": {
+          "n_neighbors": 5,
+          "metric": "euclidean",
+          "weights": "uniform"
+        },
+        "random_forest": {
+          "n_estimators": 100,
+          "criterion": "gini",
+          "max_features": "sqrt",
+          "max_depth": null,
+          "min_samples_split": 2,
+          "min_samples_leaf": 1,
+          "class_weight": null,
+          "bootstrap": true,
+          "random_state": 42
+        }
+      },
+      "tuning_grids": {
+        "softmax": {
+          "alpha": [0.01, 0.1, 0.5, 1.0, 2.0, 5.0, 10.0, 50.0, 100.0],
+          "solver": ["lbfgs", "newton-cg"],
+          "class_weight": [null, "balanced"],
+          "fixed": {
+            "l1_ratio": 0.0,
+            "max_iter": 1000,
+            "random_state": 42
+          },
+          "budget_configs": 36
+        },
+        "knn": {
+          "n_neighbors": [1, 3, 5, 7, 9, 11, 15, 21, 31],
+          "metric": ["euclidean", "manhattan"],
+          "weights": ["uniform", "distance"],
+          "fixed": {},
+          "budget_configs": 36
+        },
+        "knn_medoid_sensitivity": {
+          "n_neighbors": [1, 3, 5, 7, 9, 11],
+          "metric": ["euclidean", "manhattan"],
+          "weights": ["uniform", "distance"],
+          "fixed": {},
+          "budget_configs": 24
+        },
+        "random_forest": {
+          "n_estimators": [100, 300],
+          "criterion": ["gini", "entropy"],
+          "max_features": ["sqrt", "log2"],
+          "max_depth": [null, 10, 20],
+          "min_samples_leaf": [1, 2],
+          "class_weight": [null, "balanced"],
+          "fixed": {
+            "min_samples_split": 2,
+            "bootstrap": true,
+            "random_state": 42
+          },
+          "budget_configs": 96
+        }
+      }
+    }
+  }
+}

@@ -13,3 +13,9 @@ mediapipe==1.5.0
 # Thư viện trực quan hóa EDA (Phase 02 Alphabet)
 matplotlib==3.11.2
 seaborn==0.13.2
+
+# Thư viện huấn luyện, tối ưu siêu tham số và lưu trữ ứng viên an toàn (Phase 05)
+scipy==1.18.1
+scikit-learn==1.10.0
+joblib==1.6.0
+skops==0.16.0
